@@ -1,0 +1,15 @@
+<h2 style="padding-left: 20px;">Modificar socio</h2>
+<div style="padding-top: 10px; padding-left: 20px; display: flex;">
+    <app-form-socio [formGroup]="modificarSocioForm" [isReadOnly]="nifReadOnly"></app-form-socio>
+    <!-- <div style="padding-left: 20px;">
+        <button (click)="onBuscarSocio()" mat-icon-button color="primary" matTooltip="Introduce el nif para buscar usuario">
+            <mat-icon>search</mat-icon>
+        </button>
+    </div> -->
+</div>
+<div style="padding-top: 20px; padding-left: 20px; text-align: left;">
+    <button mat-raised-button color="primary" (click)="onModificarSocio()" [disabled]="!modificarSocioForm.valid"
+            style="margin-right: 10px;">Modificar</button>
+    <!-- <button mat-raised-button color="primary" routerLink="/home">Cancelar</button> -->
+    <button mat-raised-button color="primary" (click)="onVolverBuscarSocio()">Cancelar</button>
+</div>

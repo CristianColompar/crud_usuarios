@@ -1,0 +1,57 @@
+
+<style>
+   h2{
+      padding-left: 20px;
+   }
+
+   .espacioIzq{
+      padding-left: 20px;
+   }
+
+   .botonera{
+      padding-top: 20px; text-align: left;
+   }
+</style>
+
+<h2>Reservar pista</h2>
+
+<form class="example-form" [formGroup]="reservaForm">
+   <!-- <mat-form-field style="padding-right: 30px;"> -->
+   <mat-form-field class="espacioIzq">
+       <mat-label>NIF</mat-label>
+       <input matInput id="nif" formControlName="nif" (change)="onChangeCampo()">
+   </mat-form-field>
+
+   <mat-form-field class="espacioIzq">
+      <mat-label>Pista</mat-label>
+      <mat-select id="pista" formControlName="pista" (selectionChange)="onChangeCampo()">
+         <mat-option *ngFor="let pista of pistas" [value]="pista.id">{{pista.id}}</mat-option>
+      </mat-select>
+   </mat-form-field>
+
+   <mat-form-field class="espacioIzq">
+      <input id="diaReserva" formControlName="diaReserva" 
+         matInput [matDatepicker]="picker" placeholder="Día reserva"
+         (dateChange)="onChangeCampo()"
+         (dateInput)="onChangeCampo()">
+      <mat-hint>MM/DD/YYYY</mat-hint>
+      <mat-datepicker-toggle matSuffix [for]="picker">
+      </mat-datepicker-toggle>
+      <mat-datepicker #picker></mat-datepicker>
+    </mat-form-field>
+
+    <mat-form-field class = "espacioIzq">
+      <mat-label>Hora reserva</mat-label>
+      <mat-select id="horaReserva" formControlName="horaReserva" (selectionChange)="onChangeCampo()">
+        <mat-option value={{hora}} *ngFor="let hora of horas">{{hora}}</mat-option>
+      </mat-select>
+    </mat-form-field>
+</form>
+
+<div class="botonera espacioIzq">
+   <button mat-raised-button color="primary" (click)="onComprobarReserva()" [disabled]="!reservaForm.valid"
+            style="margin-right: 10px;">Comprobar reserva</button>
+   <button mat-raised-button color="primary" (click)="onCrearReserva()" [disabled]="!noExisteReserva"
+            style="margin-right: 10px;">Crear reserva</button>
+    <button mat-raised-button color="primary" routerLink="/home">Cancelar</button>
+</div>

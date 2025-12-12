@@ -1,0 +1,11 @@
+<h2 style="padding-left: 20px;">Alta nuevo socio</h2>
+
+<div style="padding-left: 20px;">
+    <app-form-socio [formGroup]="altaSocioForm"></app-form-socio>
+</div>
+
+<div style="padding-top: 20px; padding-left: 20px; text-align: left;">
+    <button mat-raised-button color="primary" (click)="onAltaSocio()" [disabled]="!altaSocioForm.valid"
+            style="margin-right: 10px;">Aceptar</button>
+    <button mat-raised-button color="primary" routerLink="/home">Cancelar</button>
+</div>

@@ -1,0 +1,140 @@
+<h2 style="padding-left: 20px;">Buscar socios</h2>
+
+<div>
+    <div style="padding-top: 10px; padding-left: 20px; display: flex;">
+        
+        <div style="display: flex;">
+            <form style="display: flex;" class="example-form" [formGroup]="buscarSociosForm">
+                <div style="padding-right: 25px;">
+                    <mat-form-field style="padding-right: 25px;">
+                        <mat-label>
+                            Nombre
+                        </mat-label>
+                        <input matInput formControlName="nombre" (keyup.enter)="onBuscarSocios()">
+                    </mat-form-field>
+
+                    <mat-form-field style="padding-right: 25px;">
+                        <mat-label>
+                            Primer apellido
+                        </mat-label>
+                        <input matInput formControlName="apellido1" (keyup.enter)="onBuscarSocios()">
+                    </mat-form-field>
+
+                    <mat-form-field>
+                        <mat-label>
+                            Segundo apellido
+                        </mat-label>
+                        <input matInput formControlName="apellido2" (keyup.enter)="onBuscarSocios()">
+                    </mat-form-field>
+                </div>
+            </form>
+        </div>
+
+        <div>
+            <button (click)="onBuscarSocios()" mat-icon-button color="primary" 
+                matTooltip="Buscar socio"
+                [disabled]="!buscarSociosForm.valid">
+                <mat-icon>search</mat-icon>
+            </button>
+        </div>
+    </div>
+
+    <div style="padding-left:10px">
+        <table mat-table [dataSource]="dataSource" class="mat-elevation-z8">
+            <ng-container matColumnDef="nif">
+                <th mat-header-cell *matHeaderCellDef style="width: 6%;"> NIF </th>
+                <td mat-cell *matCellDef="let socio">
+                    {{socio.nif}}
+                </td>
+            </ng-container>
+        
+            <ng-container matColumnDef="nombre">
+                <th mat-header-cell *matHeaderCellDef style="width: 10%;"> Nombre </th>
+                <td mat-cell *matCellDef="let socio"> 
+                    {{socio.nombre}} 
+                </td>
+            </ng-container>
+        
+            <ng-container matColumnDef="apellidos">
+                <th mat-header-cell *matHeaderCellDef mat-sort-header style="width: 20%;"> Apellidos </th>
+                <td mat-cell *matCellDef="let socio"> 
+                    {{socio.apellido1}} {{socio.apellido2}}
+                </td>
+            </ng-container>
+        
+            <ng-container matColumnDef="mail">
+                <th mat-header-cell *matHeaderCellDef mat-sort-header style="width: 20%;"> 
+                    <div style="display: flex; align-items: center; justify-content: center;">
+                        <div style="padding-right: 5px;">Correo</div>
+                        <mat-icon>email</mat-icon>
+                    </div>
+                </th>
+                <td mat-cell *matCellDef="let socio">
+                    {{socio.correo}}
+                </td>
+            </ng-container>
+
+            <ng-container matColumnDef="telefono">
+                <th mat-header-cell *matHeaderCellDef mat-sort-header style="width: 7%;"> 
+                    <div style="display: flex; align-items: center; justify-content: center;">
+                        <div style="padding-right: 5px;">Telefono</div>
+                        <mat-icon>phone</mat-icon>
+                    </div>
+                </th>
+                <td mat-cell *matCellDef="let socio">
+                    {{socio.telefono}}
+                </td>
+            </ng-container>
+
+            <ng-container matColumnDef="direccion">
+                <th mat-header-cell *matHeaderCellDef mat-sort-header style="width: 23%;"> Dirección </th>
+                <td mat-cell *matCellDef="let socio"> 
+                    {{socio.direccion}}
+                </td>
+            </ng-container>
+
+            <ng-container matColumnDef="info"> 
+                <th mat-header-cell *matHeaderCellDef mat-sort-header style="width: 5%;"> Información </th>
+                <td mat-cell *matCellDef="let socio"> 
+                    <button mat-icon-button color="primary" matTooltip="Ver detalles del socio" (click)="onVerDetallesSocio(socio)">
+                        <mat-icon>info</mat-icon>
+                    </button>
+                </td>
+            </ng-container>
+
+            <ng-container matColumnDef="borrar"> 
+                <th mat-header-cell *matHeaderCellDef mat-sort-header style="width: 4%;"> Baja </th>
+                <td mat-cell *matCellDef="let socio"> 
+                    
+                    <button (click)="onBorrarSocio(socio)" mat-icon-button color="primary" matTooltip="Dar de baja el socio">
+                        <mat-icon>delete_forever</mat-icon>
+                    </button>
+
+                </td>
+            </ng-container>
+
+            <ng-container matColumnDef="modificar"> 
+                <th mat-header-cell *matHeaderCellDef mat-sort-header style="width: 5%;"> Modificar </th>
+                <td mat-cell *matCellDef="let socio"> 
+                    
+                    <button (click)="onModificarSocio(socio)" mat-icon-button color="primary" matTooltip="Modificar socio">
+                        <mat-icon>edit</mat-icon>
+                    </button>
+
+                </td>
+            </ng-container>
+        
+            <tr mat-header-row *matHeaderRowDef="nombresColumnas"></tr>
+            <tr mat-row *matRowDef="let socio; columns: nombresColumnas;"></tr>
+        </table>
+    </div>
+
+    <div *ngIf="mostrarMesesPagados">
+        <app-detalles-socio [socio]="socioSeleccionado" [historialPagos]="historialPagos"></app-detalles-socio>
+    </div>
+
+    <div style="padding-left: 20px; padding-top: 50px">
+        <button mat-raised-button color="primary" routerLink="/home">Cancelar</button>
+    </div>
+
+</div>

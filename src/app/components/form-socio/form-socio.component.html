@@ -1,0 +1,39 @@
+<div>
+    <form class="example-form" [formGroup]="socioForm">
+        <mat-form-field style="padding-right: 30px;">
+            <mat-label>NIF</mat-label>
+            <input matInput id="nif" formControlName="nif" [readonly]="isReadOnly">
+        </mat-form-field>
+        
+        <mat-form-field style="padding-right: 30px;">
+            <mat-label>Nombre</mat-label>
+            <input matInput id="nombre" formControlName="nombre">
+        </mat-form-field>
+        
+        <mat-form-field style="padding-right: 30px;">
+            <mat-label>Primer apellido</mat-label>
+            <input matInput id="ape1" formControlName="apellido1">
+        </mat-form-field>
+        
+        <mat-form-field class="example-full-width" style="padding-right: 30px;">
+            <mat-label>Segundo apellido</mat-label>
+            <input matInput id="ape2" formControlName="apellido2">
+        </mat-form-field>
+        <br>
+        
+        <mat-form-field style="padding-right: 30px;">
+            <mat-label>Correo</mat-label>
+            <input matInput id="correo" formControlName="correo">
+        </mat-form-field>
+        
+        <mat-form-field style="padding-right: 30px;">
+            <mat-label>Teléfono</mat-label>
+            <input matInput id="telefono" formControlName="telefono">
+        </mat-form-field>
+
+        <mat-form-field class="example-full-width">
+            <mat-label>Dirección</mat-label>
+            <input matInput id="direccion" formControlName="direccion">
+        </mat-form-field>
+    </form>
+</div>
