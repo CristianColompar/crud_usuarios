@@ -7,7 +7,6 @@ import { NoopAnimationsModule } from '@angular/platform-browser/animations';
 import { RouterModule, Routes } from '@angular/router';
 
 import { AngularFireModule } from "@angular/fire/compat";
-import { environment } from "src/environments/environment";
 import { AngularFirestore } from "@angular/fire/compat/firestore";
 import {MatButtonModule} from '@angular/material/button';
 import {MatIconModule} from '@angular/material/icon';
@@ -59,7 +58,6 @@ const misRutas: Routes = [
   imports: [
     BrowserModule,
     NoopAnimationsModule,
-    AngularFireModule.initializeApp(environment.firebase),
     MatButtonModule,
     RouterModule.forRoot(misRutas),
     FormsModule,
