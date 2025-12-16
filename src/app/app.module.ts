@@ -36,7 +36,7 @@ const misRutas: Routes = [
   {path:'buscarSocios', component:BuscarSocioComponent},
   {path:'detalleSocio', component:DetallesSocioComponent},
   {path:'reservarPista', component:ReservarPistaComponent},
-  {path:'consultarReservasPista', component:ConsultarReservasPistaComponent},
+  // {path:'consultarReservasPista', component:ConsultarReservasPistaComponent},
   {path:'', pathMatch: 'full', redirectTo:'home'}
 ];
 
