@@ -1,10 +1,10 @@
 
-<h2>Consultar reservas pistas</h2>
+<h2>Consultar disponibilidad pistas</h2>
 <div style="display: flex;">
     <form class="example-form" [formGroup]="consultarReservasForm">
         <mat-form-field class="espacioIzq">
             <input id="diaReservas" formControlName="diaReservas" 
-               matInput [matDatepicker]="picker" placeholder="Día reservas">
+               matInput [matDatepicker]="picker" [min]="today" placeholder="Día reservas">
             <!-- <mat-hint>MM/DD/YYYY</mat-hint> -->
             <mat-datepicker-toggle matSuffix [for]="picker">
             </mat-datepicker-toggle>
